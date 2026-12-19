@@ -256,19 +256,34 @@ export class MapView extends EventTarget {
     return this.map.getBounds().contains([deg(p.lon_e7), deg(p.lat_e7)]);
   }
 
-  /** Name for a point from the labels drawn around it, without any request. */
+  /**
+   * Name for a point from what the map has drawn around it, without any request: a labelled place
+   * (POI) first, then the street it is on (its line, even where the label is drawn elsewhere), then a
+   * park or square it is in, then the neighbourhood or town.
+   */
   suggestName(point) {
     if (!this.map) return '';
-    const r = 30;
-    const ranks = { pois: 0, roads_labels_minor: 1, roads_labels_major: 1, places_subplace: 2, places_locality: 3, water_label_lakes: 4, water_waterway_label: 4, earth_label_islands: 4 };
+    const ranks = {
+      pois: 0,
+      roads_minor: 1, roads_minor_service: 1, roads_major: 1, roads_link: 1, roads_highway: 1, roads_other: 1.5,
+      roads_bridges_minor: 1, roads_bridges_major: 1, roads_tunnels_minor: 1, roads_tunnels_major: 1,
+      roads_labels_minor: 1, roads_labels_major: 1,
+      landuse_park: 2, landuse_pedestrian: 2,
+      places_subplace: 3, places_locality: 4, water_label_lakes: 5, water_waterway_label: 5, earth_label_islands: 5,
+    };
+    const reach = { pois: 32, landuse_park: 0, landuse_pedestrian: 0 };
     const layers = Object.keys(ranks).filter((id) => this.map.getLayer(id));
+    const r = 36;
     const feats = this.map.queryRenderedFeatures([[point.x - r, point.y - r], [point.x + r, point.y + r]], { layers });
     let best = null;
     for (const f of feats) {
       const name = this._name(f.properties);
       if (!name) continue;
-      const d = this._screenDistance(f.geometry, point);
-      const rank = ranks[f.layer.id] ?? 9;
+      const id = f.layer.id;
+      const d = /Polygon/.test(f.geometry.type) ? 0 : this._screenDistance(f.geometry, point);
+      if (id in reach && reach[id] > 0 && d > reach[id]) continue;
+      if (/^roads_(?!labels)/.test(id) && d > 14) continue; // on the street, not near it
+      const rank = ranks[id] ?? 9;
       if (!best || rank < best.rank || (rank === best.rank && d < best.d)) best = { rank, d, name };
     }
     return best ? best.name : '';

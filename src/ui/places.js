@@ -27,11 +27,12 @@ export function openCard(ctx, pid, { fly = true } = {}) {
   ctx.select(pid);
 
   const lists = ctx.model.listArray().filter((l) => p.lists.includes(l.id));
-  const sub = (ctx.map && ctx.map.nearbyLabel(p)) || fmtCoords(p.lat_e7, p.lon_e7);
+  const near = ctx.map ? ctx.map.nearbyLabel(p) : '';
+  const sub = near || fmtCoords(p.lat_e7, p.lon_e7);
   const ic = ctx.model.placeIcon(p);
   const head = h('div', { class: 'placeh' },
     h('span', { class: 'badge', 'aria-hidden': 'true' }, icon(ic)),
-    h('div', { class: 't' }, h('h2', {}, placeName(p)), h('small', {}, sub)),
+    h('div', { class: 't' }, h('h2', {}, placeName(p)), h('small', { class: 'sub' }, sub)),
     h('button', { class: 'ib', type: 'button', 'aria-label': t('close'), onclick: () => closeSheet() }, icon('x')));
   const body = [];
   if (p.note) body.push(h('p', { class: 'pnote' }, p.note));
@@ -47,8 +48,15 @@ export function openCard(ctx, pid, { fly = true } = {}) {
   body.push(h('div', { class: 'acts2' },
     h('button', { class: 'btn text', type: 'button', onclick: () => startMove(ctx, pid) }, icon('move', 's'), t('move')),
     h('button', { class: 'btn text', type: 'button', onclick: () => confirmDelete(ctx, pid) }, icon('trash', 's'), t('delete'))));
-  openSheet({ head, body, className: 'card', onClose: () => ctx.select(null) });
+  const sheet = openSheet({ head, body, className: 'card', onClose: () => ctx.select(null) });
   if (fly && ctx.map) ctx.map.flyTo(p, Math.max(15, ctx.map.view().zoom), { offset: ctx.sheetOffset() });
+  // Once the map has settled around the place, name the street and the area it is in (from what is drawn).
+  if (!near && ctx.map && ctx.map.map) {
+    ctx.map.map.once('idle', () => {
+      const label = sheet.el.isConnected && ctx.map.nearbyLabel(p);
+      if (label) sheet.el.querySelector('small.sub').textContent = label;
+    });
+  }
 }
 
 /** Several pins under one tap: choose one. */

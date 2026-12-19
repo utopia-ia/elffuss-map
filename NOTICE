@@ -8,7 +8,7 @@ licence file next to it.
 
 MapLibre GL JS 6.23.0 (https://github.com/maplibre/maplibre-gl-js)
   vendor/maplibre-gl-6.23.0/: maplibre-gl.mjs, maplibre-gl-worker.mjs, maplibre-gl.css.
-  Copyright (c) 2023, MapLibre contributors; Copyright (c) 2014-2020, Mapbox.
+  Copyright (c) 2023, MapLibre contributors; Copyright (c) 2020, Mapbox.
   BSD 3-Clause License, see vendor/maplibre-gl-6.23.0/LICENSE.txt (it also lists the
   licences of the libraries bundled in those files).
 

@@ -57,7 +57,7 @@ async function main() {
       if (fit) fitList(ctx, fit);
     },
     showList(id) {
-      if (!ctx.state.wide) setTab(ctx, 'map');
+      if (!ctx.state.wide) setTab(ctx, 'lists');
       openList(ctx, id);
       fitList(ctx, id);
     },
@@ -102,7 +102,8 @@ async function main() {
     async markExported() { await store.kvSet('lastExport', Date.now()); },
     async afterFirstSave() {
       const n = await afterFirstSave(ctx);
-      if (n) ctx.el.notices.append(n);
+      // One notice at a time over the map: the home-screen hint says the same thing as the first-run line, and more.
+      if (n) ctx.el.notices.replaceChildren(n);
     },
     savePref: (k, v) => store.kvSet(k, v),
     async setLanguage(l) {
@@ -149,7 +150,9 @@ function buildShell(ctx) {
   ctx.el.mapEl = h('div', { id: 'map' });
   ctx.el.loading = h('div', { class: 'maploading', role: 'status' }, t('loading_map'));
   const locBtn = h('button', { class: 'mbtn go', type: 'button', 'aria-label': t('where_am_i'), onclick: () => whereAmI(ctx, locBtn) }, icon('locate'));
-  const addBtn = h('button', { class: 'mbtn', type: 'button', 'aria-label': t('add_place'), onclick: () => addAtCenter(ctx) }, icon('plus'));
+  const addBtn = h('button', { class: 'mbtn', type: 'button', 'aria-label': t('add_place'), onclick: () => addAtCenter(ctx) }, icon('plus'), icon('pinplus'));
+  addBtn.firstChild.classList.add('narrow-only');
+  addBtn.lastChild.classList.add('wide-only');
   const zoom = h('div', { class: 'zoom' },
     h('button', { type: 'button', 'aria-label': t('zoom_in'), onclick: () => ctx.map && ctx.map.zoomBy(1) }, icon('plus', 's')),
     h('button', { type: 'button', 'aria-label': t('zoom_out'), onclick: () => ctx.map && ctx.map.zoomBy(-1) }, icon('minus', 's')));
@@ -182,6 +185,10 @@ function buildShell(ctx) {
   place();
   window.addEventListener('online', () => { ctx.el.offline.hidden = true; });
   window.addEventListener('offline', () => { ctx.el.offline.hidden = false; });
+  // The service worker says when tiles stop (or start) coming from the network.
+  if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', (e) => {
+    if (e.data && e.data.type === 'elffuss-map:net') ctx.el.offline.hidden = !!e.data.online && navigator.onLine !== false;
+  });
 }
 
 function setTab(ctx, tab) {
@@ -358,6 +365,7 @@ function startPicker(ctx) {
       name.value = map.suggestName(map.map.project([deg(c.lon_e7), deg(c.lat_e7)]));
     };
     map.addEventListener('view', suggest);
+    map.map.on('idle', suggest); // once what is under the pin has been drawn
     map.addEventListener('tap', (e) => { touched = false; map.flyTo(e.detail, map.view().zoom); });
     map.addEventListener('pins', (e) => ctx.openPlace(e.detail.pids[0]));
     map.addEventListener('longpress', (e) => { touched = false; map.flyTo(e.detail, map.view().zoom); });

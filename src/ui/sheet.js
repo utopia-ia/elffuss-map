@@ -58,6 +58,9 @@ export function openSheet(opts) {
   const target = opts.focus === 'first' ? el.querySelector('input, textarea, button:not(.ib)') : titleEl || el;
   requestAnimationFrame(() => (target || el).focus({ preventScroll: true }));
   if (opts.onOpen) opts.onOpen(el);
+  // Toasts sit above an open sheet, never on its buttons.
+  host.classList.add('has-sheet');
+  requestAnimationFrame(() => { if (current && current.el === el) host.style.setProperty('--sheet-h', `${Math.round(el.getBoundingClientRect().height)}px`); });
   host.dispatchEvent(new CustomEvent('sheet', { detail: { open: true, el } }));
   const me = current;
   return { el, body, foot, close: () => { if (current === me) closeSheet(); } };
@@ -69,6 +72,8 @@ export function closeSheet({ silent = false } = {}) {
   current = null;
   el.remove();
   if (scrim) scrim.remove();
+  host.classList.remove('has-sheet');
+  host.style.removeProperty('--sheet-h');
   if (onClose) onClose({ silent });
   if (!silent) {
     host.dispatchEvent(new CustomEvent('sheet', { detail: { open: false } }));

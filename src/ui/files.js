@@ -58,11 +58,12 @@ function summary(ctx, res, fileName) {
   choices.push(['new', t('imp_new_list', { name: title })]);
   if (lists.length) choices.push(['existing', t('imp_existing')]);
   let dest = choices[0][0];
-  const select = h('select', { class: 'input', 'aria-label': t('imp_existing'), disabled: true },
+  const select = h('select', { class: 'input', 'aria-label': t('imp_existing') },
     lists.map((l) => h('option', { value: l.id }, l.name)));
+  select.hidden = true;
   if (n) {
     const radios = choices.map(([k, label]) => {
-      const r = h('input', { type: 'radio', name: 'dest', class: 'cb', value: k, checked: k === dest, onchange: () => { dest = k; select.disabled = k !== 'existing'; } });
+      const r = h('input', { type: 'radio', name: 'dest', class: 'cb', value: k, checked: k === dest, onchange: () => { dest = k; select.hidden = k !== 'existing'; } });
       return h('label', { class: 'row' }, r, h('span', { class: 'chk', 'aria-hidden': 'true' }, icon('check', 'xs')), h('span', { class: 't' }, h('b', {}, label)));
     });
     body.push(h('p', { class: 'sec', id: 'dest-l' }, t('imp_dest')), h('div', { class: 'group', role: 'radiogroup', 'aria-labelledby': 'dest-l' }, radios));

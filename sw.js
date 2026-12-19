@@ -128,6 +128,15 @@ async function evict() {
   await Promise.all(gone.map((u) => cache.delete(u)));
 }
 
+// Tells the open pages when the network stops answering tiles, or answers again, so they can show
+// «Sin conexión» even when the device thinks it is online (the server or the connection is down).
+let netUp = true;
+async function net(up) {
+  if (up === netUp) return;
+  netUp = up;
+  for (const c of await self.clients.matchAll({ type: 'window' })) c.postMessage({ type: 'elffuss-map:net', online: up });
+}
+
 async function tile(request) {
   const key = request.url.split('?')[0];
   const cache = await caches.open(TILES);
@@ -135,6 +144,7 @@ async function tile(request) {
   if (hit) { touch(key); return hit; }
   try {
     const res = await fetch(request);
+    net(true);
     if (res.status === 200) {
       const body = await res.clone().arrayBuffer();
       await cache.put(key, new Response(body, { status: 200, headers: { 'Content-Type': res.headers.get('Content-Type') || 'application/vnd.mapbox-vector-tile' } }));
@@ -143,6 +153,7 @@ async function tile(request) {
     return res;
   } catch {
     // Offline and never seen: an empty tile, so the map shows its plain background there.
+    net(false);
     return new Response(null, { status: 204 });
   }
 }
@@ -151,9 +162,16 @@ async function runtime(request) {
   const cache = await caches.open(RUNTIME);
   const hit = await cache.match(request);
   if (hit) return hit;
-  const res = await fetch(request);
-  if (res.ok) await cache.put(request, res.clone());
-  return res;
+  try {
+    const res = await fetch(request);
+    if (res.ok) await cache.put(request, res.clone());
+    return res;
+  } catch {
+    // Offline: a glyph range not seen yet comes back empty (those letters are not drawn); the towns
+    // index says it is unavailable, and the search says so.
+    if (/\.pbf$/.test(new URL(request.url).pathname)) return new Response(new Uint8Array(0), { status: 200, headers: { 'Content-Type': 'application/x-protobuf' } });
+    return new Response(null, { status: 503 });
+  }
 }
 
 async function shell(request) {

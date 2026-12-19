@@ -39,6 +39,11 @@ svg.i.s { width: 18px; height: 18px; }
 svg.i.xs { width: 15px; height: 15px; }
 .num { font-variant-numeric: tabular-nums; }
 p { margin: 0; text-wrap: pretty; }
+.side-body, .sheet-body, .results { scrollbar-width: thin; scrollbar-color: var(--steel) transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--steel); border-radius: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+input, textarea { caret-color: var(--brass); }
 
 /* ---------- Shell ---------- */
 .app { position: fixed; inset: 0; display: flex; overflow: hidden; }
@@ -71,6 +76,8 @@ p { margin: 0; text-wrap: pretty; }
 
 /* Round buttons on the map. */
 .fabs { position: absolute; right: 12px; bottom: calc(var(--tabs-h) + var(--safe-b) + 34px); z-index: 3; display: flex; flex-direction: column; gap: 10px; }
+.mbtn .wide-only { display: none; }
+.zoom { margin-bottom: 8px; }
 .mbtn { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; border: 0; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
 .mbtn.go { color: var(--brass); }
 .mbtn[aria-busy="true"] svg { animation: pulse 1s ease-in-out infinite; }
@@ -229,7 +236,8 @@ label.row { cursor: pointer; min-height: 48px; }
 .results .msg { padding: 10px 10px; font-size: 14px; color: var(--graphite); }
 .results .ic { width: 30px; height: 30px; border-radius: 50%; background: var(--wall); }
 
-/* Toast. */
+/* Toast: above the tabs, or above an open sheet. */
+.has-sheet > .toasts { bottom: calc(var(--sheet-h, 0px) + 12px); }
 .toasts { position: absolute; left: 12px; right: 12px; bottom: calc(var(--tabs-h) + var(--safe-b) + 14px); z-index: 10; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; }
 .toast { pointer-events: auto; display: flex; align-items: center; gap: 10px; max-width: 520px; min-height: 48px; padding: 6px 6px 6px 16px; border-radius: 14px; background: var(--ink); color: var(--on-ink); font-size: 15px; font-weight: 560; box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .8); }
 .toast span { flex: 1; }
@@ -245,7 +253,7 @@ label.row { cursor: pointer; min-height: 48px; }
 /* Picker: the map above, the bar below (so the middle of the map is always the chosen point). */
 .app.pick { flex-direction: column; }
 .app.pick .mapwrap { position: relative; inset: auto; flex: 1; min-height: 0; }
-.app.pick .attr { bottom: 8px; }
+.app.pick .attr { bottom: 26px; }
 .app.pick .msearch { max-width: 560px; }
 .crosshair { position: absolute; left: 50%; top: 50%; width: 34px; height: 46px; margin: -46px 0 0 -17px; z-index: 2; pointer-events: none; }
 .crosshair svg.pin { width: 100%; height: 100%; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .45)); }
@@ -274,12 +282,18 @@ label.row { cursor: pointer; min-height: 48px; }
   .fabs { right: 16px; bottom: 36px; }
   .zoom { display: flex; }
   .attr { bottom: 8px; right: 8px; }
-  .toasts { bottom: 20px; }
-  .sheet { left: 16px; right: auto; bottom: 16px; width: 400px; max-height: calc(100% - 32px); border-radius: 18px; padding-bottom: 0; }
+  .toasts { bottom: 20px; left: calc(372px + 12px); }
+  .has-sheet > .toasts { bottom: 20px; left: calc(372px + 16px + 400px + 16px); }
+  .sheet { left: calc(372px + 16px); right: auto; bottom: 16px; width: 400px; max-height: calc(100% - 32px); border-radius: 18px; padding-bottom: 0; }
+  .app.pick .sheet { left: 16px; }
+  .msearch .search-gear { display: none; }
+  .mbtn .narrow-only { display: none; }
+  .mbtn .wide-only { display: block; }
   .sheet .handle { display: none; }
   .sheet-h, .placeh { padding-top: 14px; }
   .scrim { background: rgba(12, 14, 28, .4); }
   .app.pick { flex-direction: row; }
+  .app.pick .attr { bottom: 8px; }
   .pickbar { order: -1; width: 372px; margin: 0; border-radius: 0; justify-content: flex-start; padding: 22px 18px; box-shadow: none; border-right: 1px solid var(--line); }
   .results { max-height: min(70vh, 560px); }
 }

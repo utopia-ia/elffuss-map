@@ -56,7 +56,7 @@ export class Search {
     this.results = h('div', { class: 'results', id: 'q-results', role: 'listbox', 'aria-label': t('search_label') });
     this.results.hidden = true;
     this.el = h('div', { class: 'msearch', role: 'search' }, icon('search', 's'), this.input, this.clearBtn,
-      settingsButton ? h('button', { class: 'ib', type: 'button', 'aria-label': t('settings'), onclick: () => ctx.openSettings() }, icon('gear')) : null,
+      settingsButton ? h('button', { class: 'ib search-gear', type: 'button', 'aria-label': t('settings'), onclick: () => ctx.openSettings() }, icon('gear')) : null,
       this.results);
     document.addEventListener('pointerdown', (e) => { if (!this.el.contains(e.target)) this.close(); });
   }

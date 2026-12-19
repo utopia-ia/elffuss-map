@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 UtopiaIA
+#
+# Example unit for the tile server behind deploy/nginx/map.elffuss.com.conf. It serves
+# /var/lib/elffuss-map/tiles/planet.pmtiles as z/x/y on loopback only, writes no per-request log,
+# and reads the disk at idle priority so DNS, mail and the webs on the same machine read first.
+
+[Unit]
+Description=Elffuss Map tiles (pmtiles serve)
+After=network.target
+
+[Service]
+ExecStart=/usr/local/bin/pmtiles serve /var/lib/elffuss-map/tiles --interface 127.0.0.1 --port 8090 --cache-size 256 -q
+DynamicUser=yes
+ReadOnlyPaths=/var/lib/elffuss-map/tiles
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+IPAddressDeny=any
+IPAddressAllow=localhost
+IOSchedulingClass=idle
+IOWeight=10
+MemoryMax=512M
+StandardOutput=null
+StandardError=null
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
