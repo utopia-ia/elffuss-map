@@ -1,0 +1,42 @@
+Elffuss Map
+Copyright 2026 UtopiaIA
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository includes third-party files, served with the app unmodified. Each keeps its own
+licence file next to it.
+
+MapLibre GL JS 6.23.0 (https://github.com/maplibre/maplibre-gl-js)
+  vendor/maplibre-gl-6.23.0/: maplibre-gl.mjs, maplibre-gl-worker.mjs, maplibre-gl.css.
+  Copyright (c) 2023, MapLibre contributors; Copyright (c) 2014-2020, Mapbox.
+  BSD 3-Clause License, see vendor/maplibre-gl-6.23.0/LICENSE.txt (it also lists the
+  licences of the libraries bundled in those files).
+
+Protomaps basemaps 5.7.2 (@protomaps/basemaps, https://github.com/protomaps/basemaps)
+  tools/vendor/protomaps-basemaps-5.7.2/index.js, used by tools/build-style.mjs to write
+  map/style.json (its layers, recoloured). Copyright 2019-2023 Protomaps LLC, Kelso
+  Cartography. BSD 3-Clause License; visual design CC0; tile schema adapted from Tilezen
+  (MIT). See tools/vendor/protomaps-basemaps-5.7.2/LICENSE.md.
+
+Protomaps basemaps-assets (https://github.com/protomaps/basemaps-assets, commit 028c18f)
+  fonts/Noto Sans Regular, Noto Sans Medium, Noto Sans Italic: SDF glyph ranges of the
+  Noto Sans fonts. Copyright 2022 The Noto Project Authors. SIL Open Font License 1.1, see
+  fonts/OFL-Noto.txt.
+  sprite/dark*: the Protomaps v4 dark sprite, derived from tangrams/icons. Copyright (c) 2017
+  Mapzen. MIT License, see sprite/LICENSE.md.
+
+Archivo (https://github.com/Omnibus-Type/Archivo)
+  fonts/archivo/. Copyright 2020 The Archivo Project Authors. SIL Open Font License 1.1, see
+  fonts/archivo/OFL-Archivo.txt.
+
+GeoNames (https://www.geonames.org/)
+  data/towns-20261216.json.gz is built by tools/build-towns.py from GeoNames cities1000 and
+  admin1CodesASCII (dump of 16 December 2026). Licensed under Creative Commons Attribution
+  4.0 (https://creativecommons.org/licenses/by/4.0/). Changed: only some fields are kept,
+  coordinates are integers in units of 10^-7 degrees, and Spain's regions carry Spanish names.
+
+Map data
+  The map tiles are not in this repository. They are made from OpenStreetMap data,
+  © OpenStreetMap contributors, available under the Open Database License
+  (https://www.openstreetmap.org/copyright), through the Protomaps basemap builds. The app
+  always shows «© OpenStreetMap» on the map.

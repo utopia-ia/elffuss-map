@@ -1,0 +1,14 @@
+{
+  "name": "elffuss-map",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Elffuss Map: your places on a world map, kept on your device.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/unit/*.test.mjs",
+    "e2e": "node tests/e2e/run.mjs",
+    "style": "node tools/build-style.mjs",
+    "serve": "node tools/dev-server.mjs"
+  }
+}

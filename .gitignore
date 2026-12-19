@@ -1,0 +1,8 @@
+# Map data (ODbL) is never committed: extracts for local tests live outside the repo.
+*.pmtiles
+/test-results/
+/tests/e2e/output/
+node_modules/
+*.log
+.DS_Store
+._*
