@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2">
+  <Document>
+    <name>Viaje de prueba</name>
+    <description>Un mapa inventado para los tests</description>
+    <Style id="icon-1"><IconStyle><Icon><href>images/icon-1.png</href></Icon></IconStyle></Style>
+    <Folder>
+      <name>Para comer</name>
+      <Placemark>
+        <name>Osteria del Ejemplo</name>
+        <description><![CDATA[Pasta fresca<br>Reservar antes<br><img src="https://example.invalid/foto.jpg" height="200" width="auto" />]]></description>
+        <styleUrl>#icon-1</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://example.invalid/a.jpg https://example.invalid/b.jpg</value></Data>
+          <Data name="Teléfono"><value>000 000 000</value></Data>
+        </ExtendedData>
+        <Point><coordinates>12.4699999,41.8955555,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Heladería &amp; Compañía</name>
+        <Point><coordinates>
+          12.4800000,41.9000000,0
+        </coordinates></Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>Para ver</name>
+      <Placemark>
+        <name>Mirador Inventado</name>
+        <description>Mejor al atardecer</description>
+        <Point><coordinates>12.4922,41.8902</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Paseo por el río</name>
+        <LineString><coordinates>12.47,41.89,0 12.48,41.90,0 12.49,41.91,0</coordinates></LineString>
+      </Placemark>
+      <Placemark>
+        <name>Barrio entero</name>
+        <Polygon><outerBoundaryIs><LinearRing><coordinates>12.46,41.88 12.47,41.88 12.47,41.89 12.46,41.88</coordinates></LinearRing></outerBoundaryIs></Polygon>
+      </Placemark>
+      <Placemark>
+        <name>Dos puntos</name>
+        <MultiGeometry>
+          <Point><coordinates>12.5,41.9</coordinates></Point>
+          <Point><coordinates>12.51,41.91</coordinates></Point>
+        </MultiGeometry>
+      </Placemark>
+    </Folder>
+    <GroundOverlay><name>Plano antiguo</name><Icon><href>plano.jpg</href></Icon></GroundOverlay>
+  </Document>
+</kml>

@@ -1,0 +1,58 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "geometry": { "coordinates": [-3.7037902, 40.4167754], "type": "Point" },
+      "properties": {
+        "date": "2025-03-14T09:12:00Z",
+        "google_maps_url": "http://maps.google.com/?cid=1000000000000000001",
+        "location": { "address": "Plaza Imaginaria 1, 28013 Madrid, España", "country_code": "ES", "name": "Café de la Prueba" },
+        "comment": "El de las tostadas"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": { "coordinates": [12.4730052, 41.8986108], "type": "Point" },
+      "properties": {
+        "date": "2025-06-01T18:30:00Z",
+        "google_maps_url": "http://maps.google.com/?cid=1000000000000000002",
+        "location": { "address": "Via Inventata 7, 00186 Roma RM, Italia", "country_code": "IT", "name": "Trattoria Ficticia" }
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": { "coordinates": [0, 0], "type": "Point" },
+      "properties": {
+        "date": "2024-11-20T10:00:00Z",
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=43.2630126,-2.9349852",
+        "location": { "address": "Calle Supuesta 3, Bilbao", "country_code": "ES", "name": "Librería Inventada" }
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": { "coordinates": [0, 0], "type": "Point" },
+      "properties": {
+        "date": "2024-01-02T10:00:00Z",
+        "google_maps_url": "http://maps.google.com/?cid=1000000000000000004",
+        "location": { "address": "Sin coordenadas", "country_code": "ES" }
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": { "coordinates": [-0.00000005, 0.00000005], "type": "Point" },
+      "properties": {
+        "google_maps_url": "http://maps.google.com/?cid=1000000000000000005",
+        "location": { "name": "Punto Medio Imaginario" }
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": { "coordinates": [139.7016358, 35.6580339], "type": "Point" },
+      "properties": {
+        "google_maps_url": "http://maps.google.com/?cid=1000000000000000006",
+        "location": { "address": "架空の通り 2, 渋谷区", "country_code": "JP", "name": "架空の喫茶店" }
+      },
+      "type": "Feature"
+    }
+  ]
+}

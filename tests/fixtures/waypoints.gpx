@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Un GPS inventado" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>Ruta de prueba</name></metadata>
+  <wpt lat="42.8782132" lon="-8.5448445"><ele>260</ele><name>Fuente Ficticia</name><desc>Agua potable</desc><sym>Drinking Water</sym></wpt>
+  <wpt lat="42.88" lon="-8.55"><name>Refugio &lt;inventado&gt;</name><cmt>Abre en verano</cmt></wpt>
+  <wpt lat="95" lon="-8.55"><name>Fuera de rango</name></wpt>
+  <wpt lon="-8.55"><name>Sin latitud</name></wpt>
+  <rte><name>Una ruta</name><rtept lat="42.87" lon="-8.54"/></rte>
+  <trk><name>Un track</name><trkseg><trkpt lat="42.87" lon="-8.54"/><trkpt lat="42.88" lon="-8.55"/></trkseg></trk>
+</gpx>
