@@ -3,7 +3,7 @@
 //
 // Same-origin module worker for the towns search. The index is fetched on the first search only,
 // decompressed here (DecompressionStream) and kept in memory while the page is open.
-// Messages in: { id, q, lang, url }. Out: { id, results } | { id, error } | { loading: true }.
+// Messages in: { id, q, lang, url, near? }. Out: { id, results } | { id, error } | { loading: true }.
 
 import { buildTowns, searchTowns } from './towns-core.js';
 
@@ -28,10 +28,10 @@ async function load(url) {
 }
 
 self.addEventListener('message', async (ev) => {
-  const { id, q, lang, url } = ev.data || {};
+  const { id, q, lang, url, near } = ev.data || {};
   try {
     const t = await load(url);
-    self.postMessage({ id, results: searchTowns(t, q, { lang, limit: 6 }) });
+    self.postMessage({ id, results: searchTowns(t, q, { lang, limit: 6, near }) });
   } catch (e) {
     self.postMessage({ id, error: String(e && e.message || e) });
   }

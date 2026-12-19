@@ -65,6 +65,10 @@ test('the shipped towns index loads and finds the world', () => {
   assert.equal(first('nueva york'), 'New York City/US');
   assert.equal(first('logrono'), 'Logroño/ES');
   assert.equal(first('roma'), 'Rome/IT');
+  assert.equal(first('lisboa'), 'Lisbon/PT');
+  const madrid = { lat_e7: 404000000, lon_e7: -37000000 };
+  assert.equal(searchTowns(t, 'toledo', { near: madrid })[0].cc, 'ES', 'near the map, the Spanish Toledo');
+  assert.equal(searchTowns(t, 'toledo')[0].cc, 'US', 'without a centre, the largest');
   assert.equal(searchTowns(t, 'madrid', { lang: 'es' })[0].region, 'Madrid');
   assert.ok(built < 15000, `built in ${built} ms`);
 });

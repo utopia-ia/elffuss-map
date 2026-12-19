@@ -65,15 +65,18 @@ const slate = {
   country_label: '#d4d7e6',
   address_label: '#b9bed6', address_label_halo: LAND,
 
+  // Muted toward graphite, so the person's brass pins come first.
   pois: {
-    blue: '#9cc6ec', green: '#93d6ad', lapis: '#adbcff', pink: '#f2aad5',
-    red: '#ffa3b6', slategray: '#c3c8de', tangerine: '#f3b88f', turquoise: '#86d8e2',
+    blue: '#b3c7de', green: '#a9cdb7', lapis: '#b8c2ee', pink: '#d9b8cd',
+    red: '#e3b6c1', slategray: '#bfc4d9', tangerine: '#e2c4a8', turquoise: '#a9d0d6',
   },
   landcover: {
-    grassland: 'rgba(52, 72, 63, 1)', barren: 'rgba(56, 60, 84, 1)', urban_area: 'rgba(46, 52, 79, 1)',
-    farmland: 'rgba(50, 64, 66, 1)', glacier: 'rgba(58, 66, 99, 1)', scrub: 'rgba(52, 63, 71, 1)',
-    forest: 'rgba(51, 69, 64, 1)',
+    // Kept close to the land so the slate reads first; forests and grass lean a little to the park green.
+    grassland: 'rgba(49, 61, 76, 1)', barren: 'rgba(54, 59, 86, 1)', urban_area: 'rgba(45, 51, 77, 1)',
+    farmland: 'rgba(48, 57, 80, 1)', glacier: 'rgba(58, 66, 99, 1)', scrub: 'rgba(50, 59, 78, 1)',
+    forest: 'rgba(48, 63, 72, 1)',
   },
+
 };
 
 const style = {
@@ -95,6 +98,19 @@ const style = {
   },
   layers: layers('protomaps', slate, { lang: 'es' }),
 };
+
+// POI icons from the sprite are drawn softer than the labels.
+for (const l of style.layers) if (l.id === 'pois') l.paint = { ...l.paint, 'icon-opacity': 0.62 };
+
+// The Devanagari stack is not served here (glyphs are Latin, Greek and Cyrillic): those labels use
+// Noto Sans Regular, whose missing ranges come back empty, so the map never asks for a font it lacks.
+function swapFont(v) {
+  if (v === 'Noto Sans Devanagari Regular v1') return 'Noto Sans Regular';
+  if (Array.isArray(v)) return v.map(swapFont);
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, swapFont(x)]));
+  return v;
+}
+for (const l of style.layers) if (l.layout) l.layout = swapFont(l.layout);
 
 // ---- contrast check (WCAG 2): every text colour against the colour it sits on ----
 function lum(hex) {
