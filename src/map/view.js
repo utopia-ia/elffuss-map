@@ -226,12 +226,12 @@ export class MapView extends EventTarget {
   }
 
   /** Centres a place; `offset` [x, y] puts it off the middle (to sit above a sheet). Never sets padding. */
-  flyTo(p, zoom, { offset } = {}) {
+  flyTo(p, zoom, { offset, instant = false } = {}) {
     if (!this.map) return;
     const opts = { center: [deg(p.lon_e7), deg(p.lat_e7)], zoom: zoom ?? Math.max(this.map.getZoom(), 15), essential: true };
     if (offset) opts.offset = offset;
-    if (this.reduced) this.map.jumpTo(opts);
-    else this.map.easeTo({ ...opts, duration: 600 });
+    // jumpTo ignores `offset` (an animation option): an instant move is an easeTo of 0 ms.
+    this.map.easeTo({ ...opts, duration: this.reduced || instant ? 0 : 600 });
   }
 
   /** Frames a circle of `radius` metres; `padding` only for this move. */

@@ -355,6 +355,19 @@ for (const browserName of BROWSERS) {
           await dlg.waitFor();
           assert.equal(await dlg.getByLabel('Nombre').inputValue(), 'Panteón');
           assert.deepEqual(await page.evaluate(() => [window.__elffussMap.state.draft.lat_e7, window.__elffussMap.state.draft.lon_e7]), [418986108, 124768000]);
+          // The map is there, close up, and the place is on screen, not under the sheet.
+          const at = await page.evaluate(() => {
+            const m = window.__elffussMap.map.map;
+            const box = m.getContainer().getBoundingClientRect();
+            const pt = m.project([12.4768, 41.8986108]);
+            return { zoom: m.getZoom(), x: box.left + pt.x, y: box.top + pt.y, box: [box.left, box.top, box.right, box.bottom] };
+          });
+          const sb = await dlg.boundingBox();
+          at.sheet = [sb.x, sb.y, sb.x + sb.width, sb.y + sb.height];
+          assert.ok(at.zoom >= 15, `zoom ${at.zoom}`);
+          assert.ok(at.x > at.box[0] && at.x < at.box[2] && at.y > at.box[1] && at.y < at.box[3], `place on the map ${JSON.stringify(at)}`);
+          const under = at.x > at.sheet[0] && at.x < at.sheet[2] && at.y > at.sheet[1] && at.y < at.sheet[3];
+          assert.ok(!under, `place not under the sheet ${JSON.stringify(at)}`);
           assert.equal(await page.evaluate(() => location.hash), '');
           await page.getByRole('button', { name: 'Guardar', exact: true }).click();
           await page.getByRole('heading', { name: 'Panteón' }).waitFor();

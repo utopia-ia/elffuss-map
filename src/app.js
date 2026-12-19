@@ -296,8 +296,25 @@ function openLink(ctx) {
   if (!p) return;
   const clearHash = () => history.replaceState(null, '', location.pathname + location.search);
   ctx.showMap();
-  if (ctx.map) ctx.map.flyTo(p, 16);
+  // The sheet first, then one jump (no animation for the sheet to cut short) that puts the place above it.
   openSave(ctx, { lat_e7: p.lat_e7, lon_e7: p.lon_e7, name: p.name || '' });
+  // The sheet grows as its lists fill in: jump again each time it changes size, for its first moments only.
+  // On a phone the save sheet has a scrim, which sheetHeight() leaves out: measure its real top edge.
+  const offset = () => {
+    const el = sheetOpen();
+    if (!el || ctx.state.wide) return ctx.sheetOffset();
+    const r = ctx.el.mapEl.getBoundingClientRect();
+    const bottom = el.getBoundingClientRect().top - r.top;
+    return [0, Math.round((130 + bottom) / 2 - r.height / 2)];
+  };
+  const jump = () => { if (ctx.map) ctx.map.flyTo(p, 16, { offset: offset(), instant: true }); };
+  jump();
+  const sheet = sheetOpen();
+  if (sheet && typeof ResizeObserver === 'function') {
+    const ro = new ResizeObserver(jump);
+    ro.observe(sheet);
+    setTimeout(() => ro.disconnect(), 1500);
+  }
   clearHash();
 }
 
