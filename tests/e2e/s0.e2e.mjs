@@ -150,7 +150,7 @@ for (const browserName of BROWSERS) {
           await page.getByRole('button', { name: 'Editar' }).click();
           await page.getByRole('dialog', { name: 'Editar sitio' }).getByLabel('Nombre').fill('Casa de la prueba');
           await page.getByRole('button', { name: 'Guardar', exact: true }).click();
-          await page.getByRole('heading', { name: 'Casa de la prueba' }).waitFor();
+          await page.getByRole('heading', { name: 'Casa de la prueba', exact: true }).waitFor();
           // Move with the keyboard: the pin takes the focus, arrows move it.
           const before = (await places(page))[0];
           await page.getByRole('button', { name: 'Mover' }).click();
@@ -158,7 +158,8 @@ for (const browserName of BROWSERS) {
           await page.getByRole('button', { name: /Marca de «Casa de la prueba»/ }).focus();
           for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowRight');
           await page.getByRole('button', { name: 'Guardar aquí' }).click();
-          await page.getByRole('heading', { name: 'Casa de la prueba' }).waitFor();
+          await page.getByRole('heading', { name: 'Casa de la prueba', exact: true }).waitFor();
+          await page.waitForFunction((lon) => [...window.__elffussMap.model.places.values()][0].lon_e7 !== lon, before.lon_e7);
           const moved = (await places(page))[0];
           assert.ok(moved.lon_e7 > before.lon_e7, 'moved east');
           assert.equal(moved.accuracy_m, null);

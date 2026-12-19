@@ -11,7 +11,15 @@ find it again by name, by list or on the map; leave for it with the maps app you
 - Step 0 (this release): everything stays on the device it was used on. Moving places to another
   device is export and import. Sync between your devices comes later, inside Elffuss.
 
-![The map with saved places, on a phone](docs/screens/m1-mapa-390.png)
+<p>
+<img src="docs/screens/m1-mapa-390.webp" alt="The map with saved places, on a phone" width="260">
+<img src="docs/screens/m2-ficha-390.webp" alt="A place's card" width="260">
+<img src="docs/screens/m4-listas-390.webp" alt="The lists" width="260">
+</p>
+
+![A list beside the map, on a wide screen](docs/screens/m5-lista-1280.webp)
+
+All screens, at 390 and 1280 px: [`docs/screens/`](docs/screens/) (fictional places).
 
 ## What it does
 
