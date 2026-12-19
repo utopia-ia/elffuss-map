@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 UtopiaIA
+# Elffuss Map: vector tiles as z/x/y, loopback only (nginx map.elffuss.com /t/ proxies here).
+[Unit]
+Description=Elffuss Map tiles (pmtiles serve, loopback only)
+After=network.target
+
+[Service]
+ExecStart=/usr/local/bin/pmtiles serve /srv/elffuss-map/tiles --interface=127.0.0.1 --port=8097 --cache-size=256 --quiet
+DynamicUser=yes
+ReadOnlyPaths=/srv/elffuss-map/tiles
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+IPAddressAllow=localhost
+IPAddressDeny=any
+IOSchedulingClass=idle
+IOWeight=10
+Nice=10
+MemoryMax=768M
+StandardOutput=null
+StandardError=null
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
