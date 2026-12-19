@@ -315,7 +315,7 @@ function startPicker(ctx) {
   ctx.search = search;
   ctx.el.mapEl = h('div', { id: 'map' });
   ctx.el.loading = h('div', { class: 'maploading', role: 'status' }, t('loading_map'));
-  const name = h('input', { class: 'input', type: 'text', maxlength: '120', autocomplete: 'off', placeholder: t('pick_name_ph'), 'aria-label': t('f_name') });
+  const name = h('input', { class: 'input', type: 'text', maxlength: '80', autocomplete: 'off', placeholder: t('pick_name_ph'), 'aria-label': t('f_name') });
   let touched = false;
   name.addEventListener('input', () => { touched = true; });
   const status = h('p', { class: 'note', role: 'status' }, target ? t('pick_hint') : t('pick_noparent'));
@@ -324,8 +324,9 @@ function startPicker(ctx) {
     const c = ctx.map.center();
     const place = makePlace({ lat_e7: c.lat_e7, lon_e7: c.lon_e7, name: name.value });
     // One `place` (contracts/place.md): coordinates and an optional name; nothing else.
-    const msg = { lat_e7: place.lat_e7, lon_e7: place.lon_e7 };
-    if (place.name) msg.name = place.name;
+    // Typed message, the shape the calendar checks: { type: 'place', place }.
+    const msg = { type: 'place', place: { lat_e7: place.lat_e7, lon_e7: place.lon_e7 } };
+    if (place.name) msg.place.name = place.name;
     target.postMessage(msg, CALENDAR_ORIGIN);
     status.textContent = t('pick_sent');
   } }, icon('check', 's'), t('pick_go'));

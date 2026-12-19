@@ -123,7 +123,7 @@ function openPlaceForm(ctx, { mode, pid, draft }) {
     ctx.select(pid);
   }
 
-  const name = h('input', { class: 'input', id: 'f-name', type: 'text', maxlength: '120', autocomplete: 'off', value: st.name || '', placeholder: t('f_name_ph'),
+  const name = h('input', { class: 'input', id: 'f-name', type: 'text', maxlength: '80', autocomplete: 'off', value: st.name || '', placeholder: t('f_name_ph'),
     oninput: () => { st.nameTouched = true; sugg.hidden = true; } });
   const sugg = h('span', {}, t('f_suggested'));
   sugg.hidden = !(st.suggested && st.name);

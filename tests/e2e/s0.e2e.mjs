@@ -432,10 +432,14 @@ for (const browserName of BROWSERS) {
           const got = await page.evaluate(() => window.__got);
           assert.equal(got.length, 1);
           assert.equal(got[0].origin, srv.origin);
-          assert.deepEqual(Object.keys(got[0].data).sort(), ['lat_e7', 'lon_e7', 'name']);
-          assert.ok(Number.isInteger(got[0].data.lat_e7) && Number.isInteger(got[0].data.lon_e7));
-          assert.ok(Math.abs(got[0].data.lat_e7 - 404168000) < 2000 && Math.abs(got[0].data.lon_e7 + 37038000) < 2000, JSON.stringify(got[0].data));
-          assert.equal(got[0].data.name, 'Sala de prueba');
+          // The calendar's receiver (elffuss-calendar src/model/place.js placeFromMessage) takes exactly this shape.
+          assert.deepEqual(Object.keys(got[0].data).sort(), ['place', 'type']);
+          assert.equal(got[0].data.type, 'place');
+          const pl = got[0].data.place;
+          assert.deepEqual(Object.keys(pl).sort(), ['lat_e7', 'lon_e7', 'name']);
+          assert.ok(Number.isInteger(pl.lat_e7) && Number.isInteger(pl.lon_e7));
+          assert.ok(Math.abs(pl.lat_e7 - 404168000) < 2000 && Math.abs(pl.lon_e7 + 37038000) < 2000, JSON.stringify(pl));
+          assert.equal(pl.name, 'Sala de prueba');
 
           // Opened by a page of another origin: the place is posted to the calendar's origin only, so it gets nothing.
           const other = await ctx.newPage();
