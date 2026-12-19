@@ -1,0 +1,5 @@
+@protomaps/basemaps 5.7.2 from the npm registry
+(https://registry.npmjs.org/@protomaps/basemaps/-/basemaps-5.7.2.tgz, sha512-K1Yk6bWdULulYg+R2QRVXx4NzJZan5YQhpejEG0c1/sXruJrfPIPZuakpf3jwAgVmjIRVQwAv+yRafDeN0aaUQ==).
+index.js is package/dist/esm/index.js with its last line (the sourceMappingURL comment) removed.
+LICENSE.md is the repository's LICENSE.md (the npm package carries none).
+Used only at build time by tools/build-style.mjs; never served.
